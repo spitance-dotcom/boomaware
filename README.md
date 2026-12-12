@@ -12,12 +12,6 @@ Aide-mémoire mobile pour **SitaWare Headquarters**, conçu pour l'exercice ACHI
 | Chercher | Recherche par mot, en français ou en anglais |
 | Retenir | Les 6 réflexes, la barre d'outils, les catégories de layer, le suivi des tâches maîtrisées (copie CSV) |
 
-## Sources
-
-- Mémento SitaWare, cellule NEB-SIMU du B7 (EM 1re DIV), février 2026
-- Mémento pour l'utilisation de SitaWare HQ à l'EEM, juillet 2026
-- SitaWare Headquarters User Manual 6.22 (fiches « messages Outlook », à confirmer en salle)
-
 ## Installer sur iPhone
 
 Publier le dépôt avec GitHub Pages (Settings > Pages > branche `main`, dossier `/`), ouvrir l'adresse dans Safari, puis Partager > Sur l'écran d'accueil.
