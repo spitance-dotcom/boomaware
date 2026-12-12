@@ -111,6 +111,12 @@ ol.st input:checked+span{color:var(--mute);text-decoration:line-through}
 .micsub{color:var(--mute);font-size:15px;margin-top:2px}
 .vtxt{font-family:var(--disp);font-size:20px;font-weight:800;color:var(--ink);margin-top:10px}
 .hl{font-family:var(--disp);font-size:20px;font-weight:800;margin:18px 0 10px}
+.dev{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card2);border-radius:99px;padding:4px;margin:12px 0}
+.dev button{min-height:44px;border-radius:99px;font-weight:700;font-size:15px}.dev button.on{background:var(--card);color:var(--acc);box-shadow:0 1px 4px #0002}
+.url{display:block;background:var(--card);border-radius:22px;padding:12px 14px;font-size:15px;margin:12px 0;overflow-wrap:anywhere}
+.url b{color:var(--acc)}
+.ki{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--mint);color:var(--acc);vertical-align:middle;margin:0 2px}
+.ki svg{width:18px;height:18px}
 .note{font-size:13px;color:var(--mute);margin:18px 2px 0;text-align:center}
 </style>
 </head>
@@ -152,6 +158,9 @@ ol.st input:checked+span{color:var(--mute);text-decoration:line-through}
  <div class="res" id="cats"></div>
  <h2>Mes tâches maîtrisées</h2>
  <div id="log"></div>
+ <h2>Sur mon téléphone</h2>
+ <button class="big b-acc" id="install">Installer l'appli sur mon téléphone</button>
+ <h2>Mon suivi</h2>
  <button class="big b-card" id="copy">Copier mon suivi (CSV)</button>
  <button class="big b-card" id="reset">Vider mon suivi</button>
 </section>
@@ -449,8 +458,36 @@ function listen(){
 vb.onclick=listen;
 
 {const hero=$(".hero");$$(".view").forEach(v=>{if(!v.querySelector(".hero"))v.prepend(hero.cloneNode(true))})}
-renderGrid();showHits("");
+/* tuto d'installation à la première ouverture */
+const HOME="https://spitance-dotcom.github.io/boomaware/";
+const SHARE='<span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></span>';
+const DOTS='<span class="ki"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span>';
+const ADD='<span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>';
+const ua=navigator.userAgent||"";
+const isIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),isAnd=/Android/.test(ua);
+const installed=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+let bip=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();bip=e});
+const TUTO={
+ ios:["Ouvrez l'appli dans <b>Safari</b> (pas dans un autre navigateur).",`Touchez le bouton Partager ${SHARE} en bas de l'écran.`,`Faites défiler et touchez « Sur l'écran d'accueil » ${ADD}.`,"Touchez « Ajouter » en haut à droite.","Lancez Boomaware depuis son icône ACHILLE : plein écran, même sans réseau."],
+ and:["Ouvrez l'appli dans <b>Chrome</b>.",`Touchez le menu ${DOTS} en haut à droite.`,"Touchez « Installer l'appli » (ou « Ajouter à l'écran d'accueil »).","Confirmez avec « Installer ».","Lancez Boomaware depuis son icône ACHILLE : plein écran, même sans réseau."]};
+function tuto(dev){dev=dev||(isAnd?"and":"ios");
+ const away=location.href.indexOf(HOME)!==0;
+ openSheet(`<div class="sh-t">Installez Boomaware</div><p class="sub" style="margin:0">Une icône sur l'écran d'accueil, comme une vraie appli. 30 secondes.</p>
+ <div class="dev" role="tablist"><button data-d="ios" class="${dev==="ios"?"on":""}">iPhone</button><button data-d="and" class="${dev==="and"?"on":""}">Android</button></div>
+ ${away?`<div class="url">Sur le téléphone, ouvrez d'abord : <b>${HOME}</b></div>`:""}
+ <ol class="st">${TUTO[dev].map((x,i)=>`<li><label><input type="checkbox" aria-label="Étape ${i+1} faite"><span>${x}</span></label></li>`).join("")}</ol>
+ ${dev==="and"&&bip?`<button class="big b-acc" id="bip">Installer maintenant</button>`:""}
+ <div class="duo"><button class="big b-card" id="later">Plus tard</button><button class="big b-acc" id="done">C'est installé</button></div>
+ <p class="note">Vous retrouverez ce tuto dans l'onglet Retenir.</p>`);
+ $$("#sbody .dev button").forEach(b=>b.onclick=()=>tuto(b.dataset.d));
+ const seen=()=>{try{localStorage.setItem("boomaware-tuto-vu","1")}catch(e){}closeSheet()};
+ $("#later").onclick=seen;$("#done").onclick=seen;
+ if($("#bip"))$("#bip").onclick=async()=>{try{bip.prompt();await bip.userChoice}catch(e){}bip=null;seen()};
+}
+$("#install").onclick=()=>tuto();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+renderGrid();showHits("");
+{let vu=null;try{vu=localStorage.getItem("boomaware-tuto-vu")}catch(e){vu="1"}if(!vu&&!installed())setTimeout(()=>tuto(),600)}
 }
 </script>
 </body>
