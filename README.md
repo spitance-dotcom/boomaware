@@ -8,8 +8,8 @@ Aide-mémoire mobile pour **SitaWare Headquarters**.
 
 | Onglet | Rôle |
 |---|---|
-| Retrouver | Grille de 21 tâches rangées par mode (Current Ops, Plans & Orders, Messages Outlook, Management), bouton « Dicter le problème » |
-| Chercher | Recherche par mot, en français ou en anglais |
+| Dicter | Gros micro : on dit ce qui bloque (ou on tape), les tuiles qui correspondent s'affichent en dessous |
+| Retrouver | Grille de 21 tâches rangées par mode, à glisser sur « Comment on fait ? » ou à toucher |
 | Retenir | Les 6 réflexes, la barre d'outils, les catégories de layer, le suivi des tâches maîtrisées (copie CSV) |
 
 ## Installer sur iPhone
