@@ -1,6 +1,6 @@
 # Boomaware
 
-Aide-mémoire mobile pour **SitaWare Headquarters**, conçu pour l'exercice ACHILLE 2 (École de guerre-Terre).
+Aide-mémoire mobile pour **SitaWare Headquarters**.
 
 « Je ne sais plus comment on fait un layer, une picture, un bookmark… » : on glisse (ou on touche) la tâche, une fiche monte du bas avec les étapes à cocher, le piège à éviter et la page du mémento.
 
