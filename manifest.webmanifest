@@ -1,0 +1,14 @@
+{
+  "name": "Boomaware – aide SitaWare HQ",
+  "short_name": "Boomaware",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e8f2ec",
+  "theme_color": "#1f4d36",
+  "lang": "fr",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
